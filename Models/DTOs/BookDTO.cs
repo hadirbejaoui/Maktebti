@@ -16,6 +16,8 @@ public class BookDTO
     [Required]
     public double Price { get; set; }
     public string? Image { get; set; }
+    [MaxLength(1000)]
+    public string? Description { get; set; }
     [Required]
     public int GenreId { get; set; }
     public IFormFile? ImageFile { get; set; }

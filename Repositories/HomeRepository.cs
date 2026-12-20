@@ -17,6 +17,16 @@ namespace Maktabti.Repositories
         {
             return await _db.Genres.ToListAsync();
         }
+        public async Task<Book?> GetBook(int id) =>
+            await _db.Books.Include(b => b.Genre).Include(b => b.Stock).FirstOrDefaultAsync(b => b.Id == id);
+
+        // other books of the same genre
+        public async Task<List<Book>> GetRelatedBooks(Book book) =>
+            await _db.Books.Where(b => b.GenreId == book.GenreId && b.Id != book.Id)
+                .OrderBy(b => b.BookName)
+                .Take(5)
+                .ToListAsync();
+
         public async Task<IEnumerable<Book>> GetBooks(string sTerm = "", int genreId = 0)
         {
             sTerm = sTerm?.Trim().ToLower() ?? "";

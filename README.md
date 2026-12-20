@@ -7,6 +7,7 @@ L'interface du site est en anglais.
 
 **Client**
 - Parcourir les livres, chercher par titre ou auteur, filtrer par genre
+- Voir la page de détails d’un livre (résumé, stock, livres du même genre)
 - Créer un compte et se connecter
 - Gérer son panier, passer une commande (à la livraison ou en ligne)
 - Payer en ligne (simulation) et suivre ses commandes

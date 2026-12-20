@@ -68,6 +68,7 @@ public class BookController : Controller
             {
                 Id = bookToAdd.Id,
                 BookName = bookToAdd.BookName,
+                Description = bookToAdd.Description,
                 AuthorName = bookToAdd.AuthorName,
                 Image = bookToAdd.Image,
                 GenreId = bookToAdd.GenreId,
@@ -113,6 +114,7 @@ public class BookController : Controller
         { 
             GenreList = genreSelectList,
             BookName=book.BookName,
+            Description=book.Description,
             AuthorName=book.AuthorName,
             GenreId=book.GenreId,
             Price=book.Price,
@@ -155,6 +157,7 @@ public class BookController : Controller
             {
                 Id=bookToUpdate.Id,
                 BookName = bookToUpdate.BookName,
+                Description = bookToUpdate.Description,
                 AuthorName = bookToUpdate.AuthorName,
                 GenreId = bookToUpdate.GenreId,
                 Price = bookToUpdate.Price,

@@ -1,0 +1,72 @@
+﻿@model BookDetailsModel
+@{
+    var book = Model.Book;
+    var quantity = book.Stock?.Quantity ?? 0;
+    ViewData["Title"] = book.BookName;
+}
+
+<div class="page-box mt-3">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="cover details-cover">
+                <img src="/images/@(string.IsNullOrEmpty(book.Image) ? "NoImage.png" : book.Image)" alt="@book.BookName" />
+            </div>
+        </div>
+        <div class="col-md-8">
+            <a class="genre" asp-action="Index" asp-route-genreId="@book.GenreId">@book.Genre.GenreName</a>
+            <h1 class="mt-1">@book.BookName</h1>
+            <p class="text-muted fs-5">by @book.AuthorName</p>
+            <div class="price fs-2 mb-2">@book.Price.ToString("0.##") DT</div>
+            <p>
+                @if (quantity == 0)
+                {
+                    <span class="badge text-bg-danger">Out of stock</span>
+                }
+                else if (quantity <= 5)
+                {
+                    <span class="badge text-bg-warning">Only @quantity left</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-success">In stock</span>
+                }
+            </p>
+            <h5 class="mt-4">About this book</h5>
+            <p class="description">@(string.IsNullOrWhiteSpace(book.Description) ? "No description yet." : book.Description)</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                @if (quantity > 0)
+                {
+                    <button type="button" class="btn btn-primary btn-lg" onclick="add(@book.Id)"><i class="bi bi-bag-plus me-1"></i>Add to cart</button>
+                }
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-outline-secondary btn-lg" asp-controller="Book" asp-action="UpdateBook" asp-route-id="@book.Id">Edit book</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Related.Count > 0)
+{
+    <h4 class="mt-5 mb-3">You may also like</h4>
+    <div class="book-grid">
+        @foreach (var other in Model.Related)
+        {
+            <article class="book-card">
+                <a class="cover" asp-action="Details" asp-route-id="@other.Id">
+                    <img src="/images/@(string.IsNullOrEmpty(other.Image) ? "NoImage.png" : other.Image)" alt="@other.BookName" />
+                </a>
+                <h3><a class="text-reset" asp-action="Details" asp-route-id="@other.Id">@other.BookName</a></h3>
+                <p class="author mb-1">@other.AuthorName</p>
+                <span class="price">@other.Price.ToString("0.##") DT</span>
+            </article>
+        }
+    </div>
+}
+
+<div id="toast" class="toast-msg" role="status"></div>
+
+@section Scripts {
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+}

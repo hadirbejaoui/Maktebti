@@ -36,6 +36,14 @@ namespace Maktabti.Controllers
             return View(code);
         }
 
+        public async Task<IActionResult> Details(int id)
+        {
+            var book = await _homeRepository.GetBook(id);
+            if (book is null)
+                return NotFound();
+            return View(new BookDetailsModel(book, await _homeRepository.GetRelatedBooks(book)));
+        }
+
         public IActionResult Privacy()
         {
             return View();

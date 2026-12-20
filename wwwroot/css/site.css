@@ -140,3 +140,6 @@ body.admin { display: flex; min-height: 100vh; margin: 0; }
 
 .table td:last-child { white-space: nowrap; }
 .panel.table-responsive { overflow-x: auto; }
+
+.details-cover { height: 440px; margin: 0; }
+.description { line-height: 1.75; color: #4f4656; white-space: pre-line; }

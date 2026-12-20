@@ -47,11 +47,11 @@
     @foreach (var book in Model.Books)
     {
         <article class="book-card">
-            <div class="cover">
+            <a class="cover" asp-action="Details" asp-route-id="@book.Id">
                 <img src="/images/@(string.IsNullOrEmpty(book.Image) ? "NoImage.png" : book.Image)" alt="@book.BookName" />
-            </div>
+            </a>
             <span class="genre">@book.GenreName</span>
-            <h3>@book.BookName</h3>
+            <h3><a class="text-reset" asp-action="Details" asp-route-id="@book.Id">@book.BookName</a></h3>
             <p class="author mb-2">@book.AuthorName</p>
             <div class="buy">
                 <span class="price">@book.Price.ToString("0.##") DT</span>
@@ -71,31 +71,5 @@
 <div id="toast" class="toast-msg" role="status"></div>
 
 @section Scripts {
-    <script>
-        let toastTimer;
-        function notify(text) {
-            const toast = document.getElementById("toast");
-            toast.textContent = text;
-            toast.classList.add("show");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
-        }
-        async function add(bookId) {
-            if (!document.getElementById("username")) {
-                window.location.href = "/Identity/Account/Login";
-                return;
-            }
-            try {
-                const response = await fetch(`/Cart/AddItem?bookId=${bookId}`);
-                if (response.ok) {
-                    document.getElementById("cartCount").textContent = await response.json();
-                    notify("Added to your cart");
-                } else {
-                    notify("Not enough stock for this book");
-                }
-            } catch (err) {
-                notify("Something went wrong");
-            }
-        }
-    </script>
+    <script src="~/js/cart.js" asp-append-version="true"></script>
 }
