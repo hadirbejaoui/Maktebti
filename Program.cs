@@ -31,6 +31,9 @@ builder.Services.AddTransient<IFileService, FileService>();
 builder.Services.AddTransient<IBookRepository, BookRepository>();
 builder.Services.AddTransient<IReportRepository, ReportRepository>();
 builder.Services.AddTransient<IPaymentRepository, PaymentRepository>();
+builder.Services.AddTransient<IUserRepository, UserRepository>();
+// a blocked user or a changed role takes effect on open sessions within a minute
+builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.FromMinutes(1));
 
 var app = builder.Build();
 // Uncomment it when you run the project first time, It will registered an admin
@@ -53,15 +56,16 @@ else
 
 app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");
 
-// two-factor authentication is not offered: its pages answer "not found"
-string[] twoFactorPages = ["TwoFactorAuthentication", "EnableAuthenticator", "ResetAuthenticator",
-    "Disable2fa", "GenerateRecoveryCodes", "ShowRecoveryCodes", "LoginWith2fa", "LoginWithRecoveryCode"];
+// two-factor authentication and personal data are not offered: their pages answer "not found"
+string[] hiddenPages = ["TwoFactorAuthentication", "EnableAuthenticator", "ResetAuthenticator",
+    "Disable2fa", "GenerateRecoveryCodes", "ShowRecoveryCodes", "LoginWith2fa", "LoginWithRecoveryCode",
+    "PersonalData", "DownloadPersonalData", "DeletePersonalData"];
 app.Use(async (context, next) =>
 {
     var path = context.Request.Path.Value?.TrimEnd('/') ?? "";
     var page = path[(path.LastIndexOf('/') + 1)..];
     if (path.StartsWith("/Identity/", StringComparison.OrdinalIgnoreCase)
-        && twoFactorPages.Contains(page, StringComparer.OrdinalIgnoreCase))
+        && hiddenPages.Contains(page, StringComparer.OrdinalIgnoreCase))
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return;

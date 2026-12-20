@@ -1,4 +1,4 @@
-# Maktabti
+﻿# Maktabti
 
 Librairie en ligne développée avec **ASP.NET Core MVC (.NET 8)**, **Entity Framework Core**, **SQL Server** et **ASP.NET Identity**.
 L'interface du site est en anglais.
@@ -17,6 +17,7 @@ L'interface du site est en anglais.
 - Gérer les livres (avec photo), les genres et le stock
 - Changer le statut et le paiement des commandes
 - Voir les livres les plus vendus sur une période
+- Gérer les utilisateurs : ajout, rôle, mot de passe, blocage, suppression
 
 ## Installation
 

@@ -5,5 +5,6 @@ public record DashboardModel(
     double Revenue,
     int UnpaidCount,
     int BookCount,
+    List<UserDisplayModel> Users,
     List<Order> RecentOrders,
     List<StockDisplayModel> LowStock);

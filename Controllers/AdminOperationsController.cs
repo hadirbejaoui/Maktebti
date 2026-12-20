@@ -89,7 +89,8 @@ public class AdminOperationsController : Controller
     }
 
 
-    public async Task<IActionResult> Dashboard([FromServices] IStockRepository stockRepo, [FromServices] IBookRepository bookRepo)
+    public async Task<IActionResult> Dashboard([FromServices] IStockRepository stockRepo, [FromServices] IBookRepository bookRepo,
+        [FromServices] IUserRepository userRepo)
     {
         var orders = (await _userOrderRepository.UserOrders(true)).ToList();
         var active = orders.Where(o => o.OrderStatus.StatusName != OrderStatuses.Cancelled).ToList();
@@ -102,6 +103,7 @@ public class AdminOperationsController : Controller
             active.Where(o => o.IsPaid).Sum(o => o.OrderDetail.Sum(d => d.Quantity * d.UnitPrice)),
             active.Count(o => !o.IsPaid),
             (await bookRepo.GetBooks()).Count(),
+            await userRepo.GetUsers(),
             orders.Take(5).ToList(),
             lowStock);
         return View(model);

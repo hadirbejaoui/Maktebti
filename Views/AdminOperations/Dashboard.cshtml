@@ -23,6 +23,10 @@
         <i class="bi bi-book"></i>
         <div><span>Books</span><strong>@Model.BookCount</strong></div>
     </a>
+    <a class="stat-card blue" asp-controller="Users" asp-action="Index">
+        <i class="bi bi-people"></i>
+        <div><span>Users</span><strong>@Model.Users.Count</strong></div>
+    </a>
 </div>
 
 <div class="row g-4 mt-1">
@@ -69,4 +73,23 @@
             </ul>
         </div>
     </div>
+</div>
+
+<div class="panel mt-4">
+    <div class="panel-head">
+        <h5>Users</h5>
+        <a asp-controller="Users" asp-action="Index">Manage</a>
+    </div>
+    <table class="table mb-0">
+        <tr><th>Name</th><th>E-mail</th><th>Role</th><th>Orders</th></tr>
+        @foreach (var user in Model.Users.Take(5))
+        {
+            <tr>
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td><span class="badge @(user.IsAdmin ? "text-bg-danger" : "text-bg-secondary")">@(user.IsAdmin ? "Admin" : "User")</span></td>
+                <td>@user.OrderCount</td>
+            </tr>
+        }
+    </table>
 </div>
