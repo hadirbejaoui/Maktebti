@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Order>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Orders";
+}
+
+<h2 class="page-title">Orders</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="panel table-responsive">
+        <table class="table mb-0">
+            <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Address</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            @foreach (var order in Model)
+            {
+                <tr id="order-@order.Id">
+                    <td>@order.Id</td>
+                    <td class="text-nowrap">@order.CreateDate.ToString("dd-MM-yyyy")</td>
+                    <td>
+                        <strong>@order.Name</strong>
+                        <div class="small text-muted">@order.Email</div>
+                        <div class="small text-muted">@order.MobileNumber</div>
+                    </td>
+                    <td>@order.Address</td>
+                    <td>@order.OrderDetail.Sum(d => d.Quantity * d.UnitPrice)</td>
+                    <td>
+                        <span class="badge @(order.IsPaid ? "text-bg-success" : "text-bg-warning")">@(order.IsPaid ? "Paid" : "Not paid")</span>
+                        <div class="small text-muted">@order.PaymentMethod</div>
+                    </td>
+                    <td><span class="badge text-bg-secondary">@order.OrderStatus.StatusName</span></td>
+                    <td>
+                        <div class="actions">
+                            @if (order.IsPaid || order.OrderStatus.StatusName != BookShoppingCartMvcUI.Constants.OrderStatuses.Cancelled)
+                            {
+                            <form asp-action="TogglePaymentStatus" asp-route-orderId="@order.Id" method="post">
+                                <button type="submit" class="btn btn-sm @(order.IsPaid ? "btn-outline-danger" : "btn-success")">
+                                    <i class="bi @(order.IsPaid ? "bi-x-circle" : "bi-check-circle")"></i>
+                                    @(order.IsPaid ? "Mark unpaid" : "Mark paid")
+                                </button>
+                            </form>
+                            }
+                            <a asp-action="UpdateOrderStatus" asp-route-orderId="@order.Id" class="btn btn-sm btn-outline-primary" title="Change order status" aria-label="Change order status"><i class="bi bi-pencil"></i></a>
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#modal-@order.Id" class="btn btn-sm btn-outline-secondary" title="Order detail" aria-label="Order detail"><i class="bi bi-eye"></i></button>
+                        </div>
+                        @await Html.PartialAsync("/Views/AdminOperations/_OrderDetailModal.cshtml", new OrderDetailModalDTO { DivId = order.Id.ToString(), OrderDetail = order.OrderDetail })
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No orders</p>
+}

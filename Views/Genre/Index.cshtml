@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Genre>
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Genres</h2>
+
+<a asp-action="AddGenre" asp-controller="Genre" class="btn btn-primary">Add genre</a>
+
+<table class="table table-striped my-2">
+    <tr>
+        <th>Genre</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach(var genre in Model)
+    {
+        <tr>
+            <td>@genre.GenreName</td>
+            <td>
+                <a asp-action="UpdateGenre" asp-controller="Genre" asp-route-id="@genre.Id" class="btn btn-success">Edit</a>
+                <form asp-action="DeleteGenre" asp-controller="Genre" asp-route-id="@genre.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return window.confirm('Are you sure?')">Delete</button>
+                    </form>
+            </td>
+        </tr>
+    }
+</table>
+

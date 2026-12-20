@@ -1,0 +1,51 @@
+﻿@model PaymentModel
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="auth-card">
+    <h1>Payment</h1>
+    <div class="summary total mt-0 mb-3">
+        <span>Order #@Model.OrderId</span>
+        <span>@Model.Amount.ToString("0.##") DT</span>
+    </div>
+
+    <form asp-action="Pay" method="post" autocomplete="off">
+        <input type="hidden" asp-for="OrderId" />
+
+        <div class="mb-3">
+            <label asp-for="CardHolder"></label>
+            <input asp-for="CardHolder" class="form-control" />
+            <span asp-validation-for="CardHolder" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CardNumber"></label>
+            <input asp-for="CardNumber" class="form-control" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" value="" />
+            <span asp-validation-for="CardNumber" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col mb-3">
+                <label asp-for="Expiry"></label>
+                <input asp-for="Expiry" class="form-control" maxlength="5" placeholder="MM/YY" value="" />
+                <span asp-validation-for="Expiry" class="text-danger"></span>
+            </div>
+            <div class="col mb-3">
+                <label asp-for="Cvv"></label>
+                <input asp-for="Cvv" type="password" class="form-control" inputmode="numeric" maxlength="3" />
+                <span asp-validation-for="Cvv" class="text-danger"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100">Pay @Model.Amount.ToString("0.##") DT</button>
+    </form>
+
+    <div class="alert alert-warning small mt-3 mb-0">
+        <strong>Test mode: do not enter a real card.</strong><br />
+        Accepted: 4242 4242 4242 4242<br />
+        Declined: 4000 0000 0000 0002<br />
+        Any future date and any 3 digits.
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,56 @@
+﻿@model ShoppingCart
+@{
+    ViewData["Title"] = "My cart";
+}
+
+@if (Model?.CartDetails != null && Model.CartDetails.Count > 0)
+{
+    var total = Model.CartDetails.Sum(item => item.UnitPrice * item.Quantity);
+    <h2 class="my-4">My cart</h2>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="page-box py-2">
+                @foreach (var item in Model.CartDetails)
+                {
+                    <div class="line-item">
+                        <img src="/images/@(string.IsNullOrEmpty(item.Book.Image) ? "NoImage.png" : item.Book.Image)" alt="@item.Book.BookName" />
+                        <div class="info">
+                            <strong>@item.Book.BookName</strong>
+                            <span class="text-muted small">@item.Book.Genre.GenreName · @item.UnitPrice.ToString("0.##") DT</span>
+                            @if (item.Quantity >= (item.Book.Stock?.Quantity ?? 0))
+                            {
+                                <div><span class="badge-stock">Max stock reached</span></div>
+                            }
+                        </div>
+                        <div class="qty">
+                            <a href="/Cart/RemoveItem?bookId=@item.BookId" aria-label="Remove one"><i class="bi bi-dash"></i></a>
+                            <span>@item.Quantity</span>
+                            @if (item.Quantity < (item.Book.Stock?.Quantity ?? 0))
+                            {
+                                <a href="/Cart/AddItem?bookId=@item.BookId&redirect=1" aria-label="Add one"><i class="bi bi-plus"></i></a>
+                            }
+                        </div>
+                        <strong class="text-nowrap">@((item.UnitPrice * item.Quantity).ToString("0.##")) DT</strong>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="page-box">
+                <h5>Summary</h5>
+                <div class="summary"><span class="text-muted">Items</span><span>@Model.CartDetails.Sum(i => i.Quantity)</span></div>
+                <div class="summary total"><span>Total</span><span>@total.ToString("0.##") DT</span></div>
+                <a class="btn btn-primary btn-lg w-100 mt-3" href="/Cart/Checkout">Checkout</a>
+                <a class="btn btn-outline-secondary w-100 mt-2" href="/Home/Index">Continue shopping</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="empty">
+        <i class="bi bi-bag"></i>
+        <h3 class="mt-3">Your cart is empty</h3>
+        <a class="btn btn-primary mt-2" href="/Home/Index">Browse books</a>
+    </div>
+}

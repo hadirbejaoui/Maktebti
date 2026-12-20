@@ -1,0 +1,101 @@
+﻿@model BookDisplayModel
+@{
+    ViewData["Title"] = "Home";
+    var covers = Model.Books.Where(b => !string.IsNullOrEmpty(b.Image)).Take(3).ToList();
+}
+
+<section class="hero">
+    <div class="flex-grow-1">
+        <h1>Find your next<br /><span>favourite book</span></h1>
+        <p class="mb-0">Novels, science, history, cooking and programming.</p>
+        <form asp-action="Index" method="get" class="search-bar">
+            <i class="bi bi-search"></i>
+            <input type="hidden" name="genreId" value="@Model.GenreId" />
+            <input type="text" id="sterm" name="sterm" value="@Model.STerm" placeholder="Title or author" aria-label="Search" />
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+    @if (covers.Count == 3)
+    {
+        <div class="hero-books">
+            @foreach (var book in covers)
+            {
+                <img src="/images/@book.Image" alt="@book.BookName" />
+            }
+        </div>
+    }
+</section>
+
+<nav class="chips" aria-label="Genres">
+    <a class="chip @(Model.GenreId == 0 ? "active" : "")" asp-action="Index" asp-route-sterm="@Model.STerm">All</a>
+    @foreach (var genre in Model.Genres)
+    {
+        <a class="chip @(genre.Id == Model.GenreId ? "active" : "")" asp-action="Index" asp-route-genreId="@genre.Id" asp-route-sterm="@Model.STerm">@genre.GenreName</a>
+    }
+</nav>
+
+@if (!Model.Books.Any())
+{
+    <div class="empty">
+        <i class="bi bi-search"></i>
+        <h3 class="mt-3">No books found</h3>
+        <a class="btn btn-primary mt-2" href="/Home/Index">See all books</a>
+    </div>
+}
+
+<div class="book-grid">
+    @foreach (var book in Model.Books)
+    {
+        <article class="book-card">
+            <div class="cover">
+                <img src="/images/@(string.IsNullOrEmpty(book.Image) ? "NoImage.png" : book.Image)" alt="@book.BookName" />
+            </div>
+            <span class="genre">@book.GenreName</span>
+            <h3>@book.BookName</h3>
+            <p class="author mb-2">@book.AuthorName</p>
+            <div class="buy">
+                <span class="price">@book.Price.ToString("0.##") DT</span>
+                @if (book.Quantity > 0)
+                {
+                    <button type="button" class="add-btn" onclick="add(@book.Id)" title="Add to cart" aria-label="Add to cart"><i class="bi bi-plus"></i></button>
+                }
+                else
+                {
+                    <span class="badge-stock">Out of stock</span>
+                }
+            </div>
+        </article>
+    }
+</div>
+
+<div id="toast" class="toast-msg" role="status"></div>
+
+@section Scripts {
+    <script>
+        let toastTimer;
+        function notify(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+        async function add(bookId) {
+            if (!document.getElementById("username")) {
+                window.location.href = "/Identity/Account/Login";
+                return;
+            }
+            try {
+                const response = await fetch(`/Cart/AddItem?bookId=${bookId}`);
+                if (response.ok) {
+                    document.getElementById("cartCount").textContent = await response.json();
+                    notify("Added to your cart");
+                } else {
+                    notify("Not enough stock for this book");
+                }
+            } catch (err) {
+                notify("Something went wrong");
+            }
+        }
+    </script>
+}

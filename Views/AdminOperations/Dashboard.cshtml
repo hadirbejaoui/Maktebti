@@ -1,0 +1,72 @@
+﻿@model DashboardModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="page-title">Dashboard</h2>
+
+<div class="stat-grid">
+    <a class="stat-card blue" asp-action="AllOrders">
+        <i class="bi bi-receipt"></i>
+        <div><span>Orders</span><strong>@Model.OrderCount</strong></div>
+    </a>
+    <a class="stat-card green" asp-action="AllOrders">
+        <i class="bi bi-cash-stack"></i>
+        <div><span>Paid revenue</span><strong>@Model.Revenue.ToString("N0")</strong></div>
+    </a>
+    <a class="stat-card orange" asp-action="AllOrders">
+        <i class="bi bi-hourglass-split"></i>
+        <div><span>Unpaid orders</span><strong>@Model.UnpaidCount</strong></div>
+    </a>
+    <a class="stat-card purple" asp-controller="Book" asp-action="Index">
+        <i class="bi bi-book"></i>
+        <div><span>Books</span><strong>@Model.BookCount</strong></div>
+    </a>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-xl-8">
+        <div class="panel">
+            <div class="panel-head">
+                <h5>Recent orders</h5>
+                <a asp-action="AllOrders">See all</a>
+            </div>
+            <table class="table mb-0">
+                <tr><th>#</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+                @foreach (var order in Model.RecentOrders)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.CreateDate.ToString("dd-MM-yyyy")</td>
+                        <td>@order.Name</td>
+                        <td>@order.OrderDetail.Sum(d => d.Quantity * d.UnitPrice)</td>
+                        <td><span class="badge @(order.IsPaid ? "text-bg-success" : "text-bg-warning")">@(order.IsPaid ? "Paid" : "Not paid")</span></td>
+                        <td>@order.OrderStatus.StatusName</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="panel">
+            <div class="panel-head">
+                <h5>Low stock</h5>
+                <a asp-controller="Stock" asp-action="Index">Manage</a>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in Model.LowStock)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Stock" asp-action="ManangeStock" asp-route-bookId="@item.BookId">@item.BookName</a>
+                        <span class="badge @(item.Quantity == 0 ? "text-bg-danger" : "text-bg-warning")">@item.Quantity</span>
+                    </li>
+                }
+                @if (Model.LowStock.Count == 0)
+                {
+                    <li class="list-group-item text-muted">All books are well stocked.</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

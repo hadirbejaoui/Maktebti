@@ -1,0 +1,23 @@
+﻿@model UpdateOrderStatusModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Update order status";
+}
+
+<h2>Update order status</h2>
+
+<form asp-action="UpdateOrderStatus" class="form-card mt-2">
+
+    <input type="hidden" asp-for="OrderId" />
+
+    <div class="mb-2">
+        <label>Order status</label>
+        <select class="form-control" asp-for="OrderStatusId" asp-items="@Model.OrderStatusList">
+            <option value="">Select order status</option>
+        </select>
+        <span class="text-danger" asp-validation-for="OrderStatusId"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a class="btn btn-outline-secondary" asp-action="AllOrders">Cancel</a>
+</form>
+

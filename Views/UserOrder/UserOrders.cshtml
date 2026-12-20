@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "My orders";
+}
+
+<h2 class="my-4">My orders</h2>
+
+@if (Model != null && Model.Any())
+{
+    foreach (var order in Model)
+    {
+        <div class="page-box mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <div>
+                    <strong>Order #@order.Id</strong>
+                    <span class="text-muted small ms-2">@order.CreateDate.ToString("dd-MM-yyyy")</span>
+                </div>
+                <div>
+                    <span class="badge text-bg-secondary">@order.OrderStatus.StatusName</span>
+                    <span class="badge @(order.IsPaid ? "text-bg-success" : "text-bg-warning")">@(order.IsPaid ? "Paid" : "Not paid")</span>
+                </div>
+            </div>
+            @foreach (var item in order.OrderDetail)
+            {
+                <div class="line-item">
+                    <img src="/images/@(string.IsNullOrEmpty(item.Book.Image) ? "NoImage.png" : item.Book.Image)" alt="@item.Book.BookName" />
+                    <div class="info">
+                        <strong>@item.Book.BookName</strong>
+                        <span class="text-muted small">@item.Book.Genre.GenreName · @item.UnitPrice.ToString("0.##") DT × @item.Quantity</span>
+                    </div>
+                    <strong class="text-nowrap">@((item.UnitPrice * item.Quantity).ToString("0.##")) DT</strong>
+                </div>
+            }
+            <div class="summary total"><span>Total</span><span>@order.OrderDetail.Sum(d => d.UnitPrice * d.Quantity).ToString("0.##") DT</span></div>
+            @if (!order.IsPaid && order.PaymentMethod == "Online" && order.OrderStatus.StatusName != "Cancelled")
+            {
+                <div class="text-end">
+                    <a class="btn btn-primary" asp-controller="Payment" asp-action="Pay" asp-route-orderId="@order.Id"><i class="bi bi-credit-card me-1"></i>Pay now</a>
+                </div>
+            }
+        </div>
+    }
+}
+else
+{
+    <div class="empty">
+        <i class="bi bi-bag-heart"></i>
+        <h3 class="mt-3">No orders yet</h3>
+        <a class="btn btn-primary mt-2" href="/Home/Index">Browse books</a>
+    </div>
+}
