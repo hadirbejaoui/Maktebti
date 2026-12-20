@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 
-namespace BookShoppingCartMvcUI.Areas.Identity.Pages.Account
+namespace Maktabti.Areas.Identity.Pages.Account
 {
     public class ForgotPasswordModel : PageModel
     {

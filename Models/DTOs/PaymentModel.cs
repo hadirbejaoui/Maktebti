@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BookShoppingCartMvcUI.Models.DTOs;
+namespace Maktabti.Models.DTOs;
 
 // card data is only checked, never saved
 public class PaymentModel

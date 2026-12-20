@@ -35,7 +35,7 @@
         <label asp-for="PaymentMethod">Payment method*</label>
         <select asp-for="PaymentMethod" class="form-control">
             <option value="">Select Payment Method</option>
-            @foreach (var method in Enum.GetValues(typeof(BookShoppingCartMvcUI.Constants.PaymentMethods)))
+            @foreach (var method in Enum.GetValues(typeof(Maktabti.Constants.PaymentMethods)))
             {
                 <option value="@method.ToString()">@method.ToString()</option>
 

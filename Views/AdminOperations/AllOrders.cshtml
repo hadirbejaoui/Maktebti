@@ -39,7 +39,7 @@
                     <td><span class="badge text-bg-secondary">@order.OrderStatus.StatusName</span></td>
                     <td>
                         <div class="actions">
-                            @if (order.IsPaid || order.OrderStatus.StatusName != BookShoppingCartMvcUI.Constants.OrderStatuses.Cancelled)
+                            @if (order.IsPaid || order.OrderStatus.StatusName != Maktabti.Constants.OrderStatuses.Cancelled)
                             {
                             <form asp-action="TogglePaymentStatus" asp-route-orderId="@order.Id" method="post">
                                 <button type="submit" class="btn btn-sm @(order.IsPaid ? "btn-outline-danger" : "btn-success")">

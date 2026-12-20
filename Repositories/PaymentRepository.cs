@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 
-namespace BookShoppingCartMvcUI.Repositories;
+namespace Maktabti.Repositories;
 
 public interface IPaymentRepository
 {

@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI
+﻿namespace Maktabti
 {
     public interface IHomeRepository
     {

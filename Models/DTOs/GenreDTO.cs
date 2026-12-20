@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BookShoppingCartMvcUI.Models.DTOs
+namespace Maktabti.Models.DTOs
 {
     public class GenreDTO
     {

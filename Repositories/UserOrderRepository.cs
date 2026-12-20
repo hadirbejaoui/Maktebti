@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookShoppingCartMvcUI.Repositories
+namespace Maktabti.Repositories
 {
     public class UserOrderRepository : IUserOrderRepository
     {

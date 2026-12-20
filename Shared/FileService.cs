@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Shared;
+﻿namespace Maktabti.Shared;
 
 public interface IFileService
 {

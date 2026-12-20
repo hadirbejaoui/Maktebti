@@ -1,9 +1,9 @@
-﻿using BookShoppingCartMvcUI.Models;
-using BookShoppingCartMvcUI.Models.DTOs;
+﻿using Maktabti.Models;
+using Maktabti.Models.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace BookShoppingCartMvcUI.Controllers
+namespace Maktabti.Controllers
 {
     public class HomeController : Controller
     {

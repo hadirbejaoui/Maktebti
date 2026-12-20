@@ -1,4 +1,4 @@
-# EBookStore
+# Maktabti
 
 Librairie en ligne développée avec **ASP.NET Core MVC (.NET 8)**, **Entity Framework Core**, **SQL Server** et **ASP.NET Identity**.
 L'interface du site est en anglais.
@@ -25,8 +25,8 @@ La chaîne de connexion se trouve dans `appsettings.json`.
 **1. Récupérer le projet**
 
 ```powershell
-git clone https://github.com/hadirbejaoui/EBookStore.git
-cd EBookStore
+git clone https://github.com/hadirbejaoui/Maktabti.git
+cd Maktabti
 ```
 
 **2. Créer la base de données**

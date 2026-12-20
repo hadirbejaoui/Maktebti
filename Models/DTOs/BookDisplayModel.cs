@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Models.DTOs
+﻿namespace Maktabti.Models.DTOs
 {
     public class BookDisplayModel
     {

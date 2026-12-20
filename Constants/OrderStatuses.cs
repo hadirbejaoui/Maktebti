@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Constants;
+﻿namespace Maktabti.Constants;
 
 // names stored in the OrderStatus table, and the changes allowed between them
 public static class OrderStatuses

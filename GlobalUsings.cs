@@ -1,5 +1,5 @@
-﻿global using BookShoppingCartMvcUI.Data;
-global using BookShoppingCartMvcUI.Models;
-global using BookShoppingCartMvcUI.Models.DTOs;
-global using BookShoppingCartMvcUI.Repositories;
-global using BookShoppingCartMvcUI.Constants;
+﻿global using Maktabti.Data;
+global using Maktabti.Models;
+global using Maktabti.Models.DTOs;
+global using Maktabti.Repositories;
+global using Maktabti.Constants;

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BookShoppingCartMvcUI.Controllers
+namespace Maktabti.Controllers
 {
     [Authorize(Roles = nameof(Roles.Admin))]
     public class GenreController : Controller

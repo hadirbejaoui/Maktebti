@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace BookShoppingCartMvcUI.Migrations
+namespace Maktabti.Migrations
 {
     /// <inheritdoc />
     public partial class migstockmgt : Migration

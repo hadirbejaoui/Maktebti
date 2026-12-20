@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Constants;
+﻿namespace Maktabti.Constants;
 
 // test mode: no real payment provider, only these numbers are recognised
 public static class TestCards

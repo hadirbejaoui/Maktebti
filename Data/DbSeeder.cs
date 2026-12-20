@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using BookShoppingCartMvcUI.Constants;
+using Maktabti.Constants;
 using System;
 
-namespace BookShoppingCartMvcUI.Data
+namespace Maktabti.Data
 {
     public class DbSeeder
     {

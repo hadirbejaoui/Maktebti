@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace BookShoppingCartMvcUI.Repositories;
+namespace Maktabti.Repositories;
 
 public class ReportRepository : IReportRepository
 {

@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Repositories;
+﻿namespace Maktabti.Repositories;
 
 public interface IUserOrderRepository
 {

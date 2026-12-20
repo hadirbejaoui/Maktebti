@@ -1,8 +1,8 @@
-﻿using BookShoppingCartMvcUI.Models;
+﻿using Maktabti.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookShoppingCartMvcUI.Data
+namespace Maktabti.Data
 {
     public class ApplicationDbContext : IdentityDbContext
     {

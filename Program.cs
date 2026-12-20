@@ -1,5 +1,5 @@
-﻿using BookShoppingCartMvcUI;
-using BookShoppingCartMvcUI.Shared;
+﻿using Maktabti;
+using Maktabti.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

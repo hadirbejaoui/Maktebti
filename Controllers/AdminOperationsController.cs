@@ -1,9 +1,9 @@
-﻿using BookShoppingCartMvcUI.Constants;
+﻿using Maktabti.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace BookShoppingCartMvcUI.Controllers;
+namespace Maktabti.Controllers;
 
 [Authorize(Roles = nameof(Roles.Admin))]
 public class AdminOperationsController : Controller

@@ -2,7 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 
-namespace BookShoppingCartMvcUI.Repositories
+namespace Maktabti.Repositories
 {
     public class HomeRepository : IHomeRepository
     {

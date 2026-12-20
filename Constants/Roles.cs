@@ -1,4 +1,4 @@
-﻿namespace BookShoppingCartMvcUI.Constants
+﻿namespace Maktabti.Constants
 {
     public enum Roles
     {

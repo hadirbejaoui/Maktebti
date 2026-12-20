@@ -1,4 +1,4 @@
-namespace BookShoppingCartMvcUI.Models
+namespace Maktabti.Models
 {
     public class ErrorViewModel
     {
